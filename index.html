@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0d14">
+<meta name="description" content="Pega-Ladrão: jogo arcade em pixel art. Você é o segurança e precisa pegar o ladrão antes que ele fuja de helicóptero pelo telhado da loja.">
+<title>Pega-Ladrão</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="docs/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css?v=1">
+</head>
+<body>
+<div id="palco">
+  <canvas id="tela" width="320" height="180" aria-label="Tela do jogo"></canvas>
+
+  <div id="carregando" class="painel cheia"><h1 class="logo">PEGA-LADRÃO</h1><p>Abrindo a loja…</p></div>
+
+  <!-- entrar / cadastrar -->
+  <section id="conta" class="painel cheia escondido" aria-label="Entrar ou cadastrar">
+    <div class="cartao conta-cartao">
+      <h1 class="logo">PEGA-LADRÃO</h1>
+      <p class="cinza">Entre para guardar seus recordes, estatísticas e ajustes em qualquer aparelho e aparecer no ranking.</p>
+      <div class="conta-abas" role="tablist"><button id="ctTabEntrar" class="ativo" type="button" role="tab">Entrar</button><button id="ctTabCadastrar" type="button" role="tab">Cadastrar</button></div>
+      <form id="ctForm" autocomplete="on" novalidate>
+        <label id="ctNomeL" class="escondido">Nome<input id="ctNome" type="text" autocomplete="name" maxlength="30" placeholder="Como quer aparecer no ranking"></label>
+        <label>E-mail<input id="ctEmail" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com"></label>
+        <label>Senha<span class="conta-senha"><input id="ctSenha" type="password" autocomplete="current-password" placeholder="mínimo 6 caracteres"><button id="ctOlho" type="button" aria-label="Mostrar senha">Mostrar</button></span></label>
+        <div id="ctErro" class="conta-erro escondido" role="alert"></div>
+        <button id="ctIr" class="botao principal" type="submit">Entrar</button>
+      </form>
+      <div id="ctGoogle" class="escondido"><div class="conta-ou"><span>ou</span></div><div id="ctGoogleBtn"></div></div>
+    </div>
+  </section>
+
+  <!-- menu -->
+  <section id="menu" class="painel cheia escondido" aria-label="Menu">
+    <div class="menu-caixa">
+      <h1 class="logo grande">PEGA-LADRÃO</h1>
+      <p class="sub">O ladrão fugiu com a sacola. Pegue ele antes do helicóptero!</p>
+      <nav class="menu-lista">
+        <button class="botao principal" data-acao="jogar">JOGAR</button>
+        <button class="botao" data-acao="ajuda">COMO JOGAR</button>
+        <button class="botao" data-acao="ranking">RANKING</button>
+        <button class="botao" data-acao="perfil">SEU PERFIL</button>
+        <button class="botao" data-acao="som">SOM</button>
+      </nav>
+      <p class="rodape"><span id="menuUsuario"></span> · <button id="menuSair" class="link" type="button">Sair da conta</button></p>
+    </div>
+  </section>
+
+  <!-- como jogar -->
+  <section id="ajuda" class="painel cheia escuro escondido" aria-label="Como jogar">
+    <div class="cartao largo">
+      <h2>Como jogar</h2>
+      <p>Você é o segurança da loja. O ladrão sobe andar por andar pelas <b>escadas rolantes</b> até o <b>telhado</b>, onde o helicóptero do comparsa espera. Pegue ele antes disso e antes que o relógio zere.</p>
+      <table class="teclas">
+        <tr><td>← →  ou  A D</td><td>Correr</td></tr>
+        <tr><td>↑  ou  W  ou  Espaço</td><td>Pular. No pé da escada rolante ou na porta do elevador: subir</td></tr>
+        <tr><td>↓  ou  S</td><td>Abaixar. No topo da escada rolante ou na porta do elevador: descer</td></tr>
+        <tr><td>P  ou  Esc</td><td>Pausar</td></tr>
+      </table>
+      <ul class="dicas">
+        <li><b>Carrinhos, caixas e bolas:</b> pule por cima. <b>Drones:</b> abaixe. Cada batida custa <b>3 segundos</b>.</li>
+        <li>O <b>elevador</b> no meio da loja é um atalho: chegue antes do ladrão no andar de cima e espere por ele.</li>
+        <li>Se você estiver no caminho, o ladrão dá meia-volta e desce. Use isso a seu favor.</li>
+        <li>Pegue as <b>sacolas</b> que ele deixa cair: +100 pontos cada.</li>
+        <li>Pegar o ladrão vale 500 pontos, mais 20 por segundo que sobrou e um bônus por turno. A cada 10.000 pontos, uma vida extra.</li>
+        <li>No celular, use os botões na tela (deite o aparelho).</li>
+      </ul>
+      <button class="botao principal" data-voltar>VOLTAR</button>
+    </div>
+  </section>
+
+  <!-- ranking -->
+  <section id="ranking" class="painel cheia escuro escondido" aria-label="Ranking">
+    <div class="cartao largo">
+      <h2>Ranking</h2>
+      <div id="rankingLista" class="lista">Carregando…</div>
+      <button class="botao principal" data-voltar>VOLTAR</button>
+    </div>
+  </section>
+
+  <!-- perfil -->
+  <section id="perfil" class="painel cheia escuro escondido" aria-label="Seu perfil">
+    <div class="cartao largo">
+      <h2>Seu perfil</h2>
+      <div id="perfilConteudo"></div>
+      <button class="botao principal" data-voltar>VOLTAR</button>
+    </div>
+  </section>
+
+  <!-- som -->
+  <section id="som" class="painel cheia escuro escondido" aria-label="Som">
+    <div class="cartao">
+      <h2>Som</h2>
+      <label class="linha"><input type="checkbox" id="optMusica"> Música durante o jogo</label>
+      <label class="faixa">Volume da música<input type="range" id="optVolMusica" min="0" max="100" step="5"></label>
+      <label class="linha"><input type="checkbox" id="optEfeitos"> Efeitos sonoros</label>
+      <label class="faixa">Volume dos efeitos<input type="range" id="optVolEfeitos" min="0" max="100" step="5"></label>
+      <button class="botao" id="optTestar" type="button">OUVIR UM TESTE</button>
+      <button class="botao principal" data-voltar>VOLTAR</button>
+    </div>
+  </section>
+
+  <!-- pausa -->
+  <section id="pausa" class="painel cheia escuro escondido" aria-label="Pausa">
+    <div class="menu-caixa">
+      <h2 class="logo">PAUSA</h2>
+      <nav class="menu-lista">
+        <button class="botao principal" data-acao="continuar">CONTINUAR</button>
+        <button class="botao" data-acao="sair">SAIR PARA O MENU</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- fim de jogo -->
+  <section id="fim" class="painel cheia escuro escondido" aria-label="Fim de jogo">
+    <div class="cartao">
+      <h2 class="logo">FIM DE JOGO</h2>
+      <div id="fimConteudo"></div>
+      <nav class="menu-lista">
+        <button class="botao principal" data-acao="jogar">JOGAR DE NOVO</button>
+        <button class="botao" data-acao="menu">MENU</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- botões de toque -->
+  <div id="toque" class="escondido" aria-hidden="true">
+    <div class="toque-lado"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+    <button class="toque-pausa" data-k="pause">II</button>
+    <div class="toque-lado"><button data-k="down">▼</button><button data-k="up">▲</button></div>
+  </div>
+</div>
+<script type="module" src="js/conta.js?v=1"></script>
+</body>
+</html>

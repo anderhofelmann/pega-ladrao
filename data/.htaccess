@@ -1,0 +1,7 @@
+# Pasta de dados do jogo (ranking e registros): ninguém acessa pela internet
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>
